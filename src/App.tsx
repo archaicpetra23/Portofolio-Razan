@@ -1,4 +1,8 @@
 import { useEffect, useState } from 'react';
+import portraitImg from '@/assets/razan-portrait.jpg';
+import nexaPreview from '@/assets/nexa-preview.png';
+import casemixPreview from '@/assets/casemix-preview.png';
+import blogPreview from '@/assets/blog-preview.png';
 
 const navItems = [
   ['about', 'Tentang'],
@@ -277,7 +281,7 @@ export default function App() {
             </div>
             <figure className="arch-art">
               <div className="arch-inner">
-                <img src="/razan-portrait.jpg" alt="Portrait Razan Rafi Akmaluzzuhair" />
+                <img src={portraitImg} alt="Portrait Razan Rafi Akmaluzzuhair" />
                 <span className="portrait-index">PORTRAIT / 01</span>
               </div>
               <figcaption>RAZAN RAFI A.<br />TANGERANG · INDONESIA</figcaption>
@@ -306,17 +310,17 @@ export default function App() {
                 <div className="project-visual">
                   {project.index === '01' ? (
                     <figure className="arch-screen project-shot">
-                      <img src="/nexa-preview.png" alt="Tampilan halaman utama platform Casemix Nexa" />
+                      <img src={nexaPreview} alt="Tampilan halaman utama platform Casemix Nexa" />
                       <figcaption><span>NEXA / CASEMIX SYSTEM</span><span>PRODUCT VIEW · 01</span></figcaption>
                     </figure>
                   ) : project.index === '02' ? (
                     <figure className="arch-screen project-shot">
-                      <img src="/casemix-preview.png" alt="Dashboard sistem informasi rumah sakit Casemix RS" />
+                      <img src={casemixPreview} alt="Dashboard sistem informasi rumah sakit Casemix RS" />
                       <figcaption><span>CASEMIX RS / HMIS</span><span>PRODUCT VIEW · 02</span></figcaption>
                     </figure>
                   ) : (
                     <figure className="arch-screen project-shot">
-                      <img src="/blog-preview.png" alt="Blog Sunyi Yang Di Usik" />
+                      <img src={blogPreview} alt="Blog Sunyi Yang Di Usik" />
                       <figcaption><span>BLOG SUNYI YANG DI USIK</span><span>PRODUCT VIEW · 03</span></figcaption>
                     </figure>
                   )}
