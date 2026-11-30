@@ -152,7 +152,7 @@ export default function App() {
       <div className="grain" aria-hidden="true" />
       <header className="topbar">
         <button className="brand" onClick={() => goTo('home')} aria-label="Kembali ke atas">
-          {/* <span className="brand-mark"></span> */}
+          {/* <span className="brand-mark">A</span> */}
           <span>archaicpetra</span>
         </button>
         <nav className="desktop-nav" aria-label="Navigasi utama">
