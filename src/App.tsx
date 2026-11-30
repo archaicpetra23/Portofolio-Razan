@@ -26,6 +26,7 @@ const projects = [
     metric: '47K+',
     metricLabel: 'simulated patient records',
     stack: ['Go', 'Gin', 'PostgreSQL', 'Vue 3', 'Docker'],
+    repository: 'https://github.com/archaicpetra23/Nexa',
   },
   {
     index: '02',
@@ -35,6 +36,17 @@ const projects = [
     metric: '24/7',
     metricLabel: 'deployment ready',
     stack: ['Next.js', 'TypeScript', 'Prisma', 'MySQL', 'Cloudflare'],
+    repository: 'https://github.com/archaicpetra23/Casemix-Website',
+  },
+  {
+    index: '03',
+    title: 'Blog Sunyi Yang Di Usik',
+    kicker: 'Personal Blog & Writing Platform',
+    copy: 'Blog untuk membagikan tulisan, pengalaman, dan catatan tentang teknologi, perjalanan, serta hal-hal yang mengusik pikiran.',
+    metric: '03',
+    metricLabel: 'featured article collection',
+    stack: ['React', 'TypeScript', 'Vite'],
+    repository: 'https://github.com/archaicpetra23/Blog-SunyiYangDiUsik',
   },
 ];
 
@@ -153,6 +165,7 @@ export default function App() {
       <header className="topbar">
         <button className="brand" onClick={() => goTo('home')} aria-label="Kembali ke atas">
           {/* <span className="brand-mark">A</span> */}
+          
           <span>archaicpetra</span>
         </button>
         <nav className="desktop-nav" aria-label="Navigasi utama">
@@ -288,7 +301,7 @@ export default function App() {
                   <h3>{project.title}</h3>
                   <p className="project-copy">{project.copy}</p>
                   <div className="tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
-                  <a href={`https://github.com/archaicpetra23`} target="_blank" rel="noreferrer"><Icon name="code" /> View repository <Arrow /></a>
+                  <a href={project.repository} target="_blank" rel="noreferrer"><Icon name="code" /> View repository <Arrow /></a>
                 </div>
                 <div className="project-visual">
                   {project.index === '01' ? (
@@ -296,10 +309,15 @@ export default function App() {
                       <img src="/nexa-preview.png" alt="Tampilan halaman utama platform Casemix Nexa" />
                       <figcaption><span>NEXA / CASEMIX SYSTEM</span><span>PRODUCT VIEW · 01</span></figcaption>
                     </figure>
-                  ) : (
+                  ) : project.index === '02' ? (
                     <figure className="arch-screen project-shot">
                       <img src="/casemix-preview.png" alt="Dashboard sistem informasi rumah sakit Casemix RS" />
                       <figcaption><span>CASEMIX RS / HMIS</span><span>PRODUCT VIEW · 02</span></figcaption>
+                    </figure>
+                  ) : (
+                    <figure className="arch-screen project-shot">
+                      <img src="/blog-preview.png" alt="Blog Sunyi Yang Di Usik" />
+                      <figcaption><span>BLOG SUNYI YANG DI USIK</span><span>PRODUCT VIEW · 03</span></figcaption>
                     </figure>
                   )}
                   <div className="project-metric"><strong>{project.metric}</strong><span>{project.metricLabel}</span></div>
@@ -367,7 +385,7 @@ export default function App() {
             <a className="button button-primary" href="mailto:rafirazanakmaluzzuhair@gmail.com"><Icon name="mail" /> Mulai percakapan <Arrow /></a>
             <button className="button button-ghost" onClick={copyEmail}><Icon name="copy" />{copied ? 'Email tersalin' : 'Salin email'}</button>
           </div>
-          <div className="contact-email">rafirazanakmaluzzuhair<span>@gmail.com</span></div>
+          <div className="contact-email">rafirazanakmaluzzuhuhair<span>@gmail.com</span></div>
         </section>
       </main>
 
