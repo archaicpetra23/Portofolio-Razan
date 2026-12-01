@@ -31,6 +31,7 @@ const projects = [
     metricLabel: 'simulated patient records',
     stack: ['Go', 'Gin', 'PostgreSQL', 'Vue 3', 'Docker'],
     repository: 'https://github.com/archaicpetra23/Nexa',
+    liveUrl: '',
   },
   {
     index: '02',
@@ -41,6 +42,7 @@ const projects = [
     metricLabel: 'deployment ready',
     stack: ['Next.js', 'TypeScript', 'Prisma', 'MySQL', 'Cloudflare'],
     repository: 'https://github.com/archaicpetra23/Casemix-Website',
+    liveUrl: '',
   },
   {
     index: '03',
@@ -51,6 +53,7 @@ const projects = [
     metricLabel: 'featured article collection',
     stack: ['React', 'TypeScript', 'Vite'],
     repository: 'https://github.com/archaicpetra23/Blog-SunyiYangDiUsik',
+    liveUrl: 'https://blog-sunyi-yang-di-usik.vercel.app/',
   },
 ];
 
@@ -306,6 +309,11 @@ export default function App() {
                   <p className="project-copy">{project.copy}</p>
                   <div className="tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
                   <a href={project.repository} target="_blank" rel="noreferrer"><Icon name="code" /> View repository <Arrow /></a>
+                  {project.liveUrl && (
+                    <a className="live-link" href={project.liveUrl} target="_blank" rel="noreferrer">
+                      <Icon name="spark" /> Lihat live <Arrow up />
+                    </a>
+                  )}
                 </div>
                 <div className="project-visual">
                   {project.index === '01' ? (
@@ -320,7 +328,9 @@ export default function App() {
                     </figure>
                   ) : (
                     <figure className="arch-screen project-shot">
-                      <img src={blogPreview} alt="Blog Sunyi Yang Di Usik" />
+                      <a href={project.liveUrl} target="_blank" rel="noreferrer" aria-label="Buka situs Blog Sunyi Yang Di Usik">
+                        <img src={blogPreview} alt="Blog Sunyi Yang Di Usik" />
+                      </a>
                       <figcaption><span>BLOG SUNYI YANG DI USIK</span><span>PRODUCT VIEW · 03</span></figcaption>
                     </figure>
                   )}
